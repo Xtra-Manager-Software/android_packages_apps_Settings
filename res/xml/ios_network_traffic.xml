@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="ios_network_traffic_screen"
+    android:title="@string/ios_net_traffic_title">
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="ios_net_traffic_main_category">
+        <ListPreference
+            android:key="network_traffic_mode"
+            android:persistent="false"
+            android:title="@string/ios_net_traffic_mode_title"
+            android:dialogTitle="@string/ios_net_traffic_mode_title"
+            android:entries="@array/ios_net_traffic_mode_entries"
+            android:entryValues="@array/ios_net_traffic_mode_values"
+            settings:useSimpleSummaryProvider="true" />
+
+        <ListPreference
+            android:key="network_traffic_position"
+            android:persistent="false"
+            android:title="@string/ios_net_traffic_position_title"
+            android:dialogTitle="@string/ios_net_traffic_position_title"
+            android:entries="@array/ios_net_traffic_position_entries"
+            android:entryValues="@array/ios_net_traffic_position_values"
+            settings:useSimpleSummaryProvider="true" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="ios_net_traffic_behavior_category">
+        <SwitchPreferenceCompat
+            android:key="network_traffic_autohide"
+            android:persistent="false"
+            android:title="@string/ios_net_traffic_autohide_title"
+            android:summary="@string/ios_net_traffic_autohide_summary" />
+
+        <SwitchPreferenceCompat
+            android:key="network_traffic_hide_arrows"
+            android:persistent="false"
+            android:title="@string/ios_net_traffic_hide_arrows_title"
+            android:summary="@string/ios_net_traffic_hide_arrows_summary" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="ios_net_traffic_units_category">
+        <ListPreference
+            android:key="network_traffic_units"
+            android:persistent="false"
+            android:title="@string/ios_net_traffic_units_title"
+            android:dialogTitle="@string/ios_net_traffic_units_title"
+            android:entries="@array/ios_net_traffic_units_entries"
+            android:entryValues="@array/ios_net_traffic_units_values"
+            settings:useSimpleSummaryProvider="true" />
+
+        <ListPreference
+            android:key="network_traffic_show_units"
+            android:persistent="false"
+            android:title="@string/ios_net_traffic_show_units_title"
+            android:dialogTitle="@string/ios_net_traffic_show_units_title"
+            android:entries="@array/ios_net_traffic_show_units_entries"
+            android:entryValues="@array/ios_net_traffic_show_units_values"
+            settings:useSimpleSummaryProvider="true" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+</PreferenceScreen>

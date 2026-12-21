@@ -39,6 +39,10 @@
             android:key="ios_status"
             android:title="@string/ios_status_style"
             settings:keywords="@string/keywords_shade_panels" />
+        <Preference
+            android:key="ios_status_bar"
+            android:title="@string/ios_status_bar_title"
+            android:fragment="com.android.settings.ios.IosStatusBarFragment" />
     </PreferenceCategory>
 
     <com.android.settings.ios.IosNotePreference android:key="ios_status_note" />

@@ -108,6 +108,18 @@ public class SystemDashboardFragment extends DashboardFragment {
     }
 
     @Override
+    protected boolean displayTile(Tile tile) {
+        if (getResId(getContext()) == R.xml.ios_general_dashboard
+                && tile.getIntent() != null
+                && tile.getIntent().getComponent() != null
+                && "org.lineageos.lineageparts.statusbar.StatusBarSettings".equals(
+                        tile.getIntent().getComponent().getClassName())) {
+            return false;
+        }
+        return super.displayTile(tile);
+    }
+
+    @Override
     protected Preference createPreference(Tile tile) {
         // iOS style: injected pages get the same tile, title and chevron as the XML rows.
         if (tile.getType() == Tile.Type.ACTION
