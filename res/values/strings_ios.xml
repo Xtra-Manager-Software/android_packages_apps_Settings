@@ -438,4 +438,21 @@
     <string name="ios_controls_shape">Corners</string>
     <string name="ios_controls_square">Square</string>
     <string name="ios_controls_round">Round</string>
+    <string name="ios_status_bar_notif_category">Notification icons</string>
+    <string name="ios_status_bar_colored_notifs_title">Colored notification icons</string>
+    <string name="ios_status_bar_colored_notifs_summary">Use full-color app icons in the status bar while keeping AOD and shade monochrome</string>
+    <string name="ios_status_bar_layout_category">Layout &amp; spacing</string>
+    <string name="ios_status_bar_dual_bar_title">Dual status bar</string>
+    <string name="ios_status_bar_dual_bar_summary">Move notification icons to a full-width second row in portrait (collapses in landscape)</string>
+    <string name="ios_status_bar_row2_height_title">Second row height</string>
+    <string name="ios_status_bar_height_offset_title">Status bar height</string>
+    <string name="ios_status_bar_side_padding_title">Side padding</string>
+    <string name="ios_status_bar_top_offset_title">Vertical offset</string>
+    <string name="ios_status_bar_system_spacing_title">Status bar icon spacing</string>
+    <string name="ios_status_bar_notif_spacing_title">Notification icon spacing</string>
+    <string name="ios_status_bar_layout_reset_title">Reset layout &amp; spacing</string>
+    <string name="ios_status_bar_layout_note">Height automatically stays clear of the display cutout in each rotation and applies when you release the slider. Rounded-corner insets remain respected on all devices.</string>
+    <string name="ios_status_bar_value_default">Default</string>
+    <string name="ios_status_bar_value_dp">%1$d dp</string>
+    <string name="ios_status_bar_value_dp_plus">+%1$d dp</string>
 </resources>

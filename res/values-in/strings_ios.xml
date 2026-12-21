@@ -334,4 +334,21 @@
     <string name="ios_controls_shape">Bentuk sudut</string>
     <string name="ios_controls_square">Kotak</string>
     <string name="ios_controls_round">Bulat</string>
+    <string name="ios_status_bar_notif_category">Ikon notifikasi</string>
+    <string name="ios_status_bar_colored_notifs_title">Ikon notifikasi berwarna</string>
+    <string name="ios_status_bar_colored_notifs_summary">Tampilkan ikon aplikasi berwarna penuh di status bar (AOD &amp; panel tetap monokrom)</string>
+    <string name="ios_status_bar_layout_category">Tata letak &amp; jarak</string>
+    <string name="ios_status_bar_dual_bar_title">Dual status bar</string>
+    <string name="ios_status_bar_dual_bar_summary">Pindahkan ikon notifikasi ke baris kedua selebar layar saat potret (1 baris di lanskap)</string>
+    <string name="ios_status_bar_row2_height_title">Tinggi baris kedua</string>
+    <string name="ios_status_bar_height_offset_title">Tinggi status bar</string>
+    <string name="ios_status_bar_side_padding_title">Padding samping</string>
+    <string name="ios_status_bar_top_offset_title">Posisi vertikal</string>
+    <string name="ios_status_bar_system_spacing_title">Kerapatan ikon status bar</string>
+    <string name="ios_status_bar_notif_spacing_title">Kerapatan ikon notifikasi</string>
+    <string name="ios_status_bar_layout_reset_title">Reset tata letak &amp; jarak</string>
+    <string name="ios_status_bar_layout_note">Tinggi status bar otomatis dibatasi agar tidak terpotong cutout layar di tiap rotasi dan diterapkan saat slider dilepas. Jarak sudut membulat tetap terjaga di semua perangkat.</string>
+    <string name="ios_status_bar_value_default">Bawaan</string>
+    <string name="ios_status_bar_value_dp">%1$d dp</string>
+    <string name="ios_status_bar_value_dp_plus">+%1$d dp</string>
 </resources>

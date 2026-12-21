@@ -125,4 +125,38 @@
             android:title="@string/ios_status_bar_brightness_auto_title"
             android:summary="@string/ios_status_bar_brightness_auto_summary" />
     </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="ios_status_bar_notif_category"
+        android:title="@string/ios_status_bar_notif_category">
+        <SwitchPreferenceCompat
+            android:key="henshin_sb_colored_notifs"
+            android:persistent="false"
+            android:title="@string/ios_status_bar_colored_notifs_title"
+            android:summary="@string/ios_status_bar_colored_notifs_summary" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="ios_status_bar_layout_category"
+        android:title="@string/ios_status_bar_layout_category">
+        <SwitchPreferenceCompat
+            android:key="henshin_sb_dual_bar"
+            android:persistent="false"
+            android:title="@string/ios_status_bar_dual_bar_title"
+            android:summary="@string/ios_status_bar_dual_bar_summary" />
+
+        <com.android.settings.spa.preference.ComposePreference
+            android:key="ios_status_bar_layout_sliders"
+            settings:searchable="false" />
+
+        <Preference
+            android:key="ios_status_bar_layout_reset"
+            android:title="@string/ios_status_bar_layout_reset_title"
+            settings:searchable="false" />
+    </PreferenceCategory>
+
+    <com.android.settings.ios.IosNotePreference
+        android:key="ios_status_bar_layout_note"
+        android:title="@string/ios_status_bar_layout_note"
+        settings:searchable="false" />
 </PreferenceScreen>

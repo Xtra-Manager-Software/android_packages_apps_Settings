@@ -17,6 +17,15 @@ import android.text.TextUtils
 import android.text.format.DateFormat
 import android.view.View
 import android.view.WindowManager
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.preference.ListPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
@@ -24,14 +33,29 @@ import androidx.preference.SwitchPreferenceCompat
 import com.android.settings.R
 import com.android.settings.Utils
 import com.android.settings.dashboard.DashboardFragment
+import com.android.settings.ios.compose.GlassSliderRow
 import com.android.settings.search.BaseSearchIndexProvider
+import com.android.settings.spa.preference.ComposePreference
 import com.android.settingslib.search.SearchIndexable
+import kotlin.math.roundToInt
 import lineageos.providers.LineageSettings
 
 private object IosStatusBarUtils {
     const val KEY_STATUS_STYLE = "henshin_status_style"
     const val STYLE_HENSHIN = 0
     const val STYLE_IOS = 1
+
+    const val KEY_COLORED_NOTIF = "henshin_sb_colored_notifs"
+    const val KEY_DUAL_BAR = "henshin_sb_dual_bar"
+    const val KEY_DUAL_ROW2_HEIGHT_DP = "henshin_sb_row2_height_dp"
+    const val KEY_HEIGHT_OFFSET_DP = "henshin_sb_height_offset_dp"
+    const val KEY_SIDE_PADDING_DP = "henshin_sb_padding_side_dp"
+    const val KEY_TOP_OFFSET_DP = "henshin_sb_padding_top_dp"
+    const val KEY_SYSTEM_ICON_SPACING_DP = "henshin_sb_icon_spacing_dp"
+    const val KEY_NOTIF_ICON_SPACING_DP = "henshin_sb_notif_spacing_dp"
+
+    const val USE_STYLE_SIDE_PADDING = -1
+    const val DEFAULT_ROW2_HEIGHT_DP = 22
 
     const val KEY_ICON_BLACKLIST = "icon_blacklist"
     const val KEY_CLOCK_SECONDS = "clock_seconds"
@@ -82,6 +106,19 @@ class IosStatusBarFragment : DashboardFragment() {
     private lateinit var brightnessSlider: ListPreference
     private lateinit var brightnessPosition: ListPreference
     private lateinit var autoBrightness: SwitchPreferenceCompat
+    private lateinit var coloredNotifs: SwitchPreferenceCompat
+    private lateinit var dualBar: SwitchPreferenceCompat
+    private lateinit var layoutSliders: ComposePreference
+    private lateinit var layoutReset: Preference
+
+    private var dualBarEnabledState by mutableStateOf(false)
+    private var row2HeightDpState by mutableIntStateOf(IosStatusBarUtils.DEFAULT_ROW2_HEIGHT_DP)
+    private var heightOffsetDpState by mutableIntStateOf(0)
+    private var sidePaddingDpState by mutableIntStateOf(IosStatusBarUtils.USE_STYLE_SIDE_PADDING)
+    private var topOffsetDpState by mutableIntStateOf(0)
+    private var systemSpacingDpState by mutableIntStateOf(0)
+    private var notifSpacingDpState by mutableIntStateOf(0)
+    private var currentStyleState by mutableIntStateOf(IosStatusBarUtils.STYLE_HENSHIN)
 
     override fun getLogTag() = "IosStatusBar"
 
@@ -107,6 +144,10 @@ class IosStatusBarFragment : DashboardFragment() {
         brightnessSlider = requireNotNull(findPreference("qs_show_brightness_slider"))
         brightnessPosition = requireNotNull(findPreference("qs_brightness_slider_position"))
         autoBrightness = requireNotNull(findPreference("qs_show_auto_brightness"))
+        coloredNotifs = requireNotNull(findPreference(IosStatusBarUtils.KEY_COLORED_NOTIF))
+        dualBar = requireNotNull(findPreference(IosStatusBarUtils.KEY_DUAL_BAR))
+        layoutSliders = requireNotNull(findPreference("ios_status_bar_layout_sliders"))
+        layoutReset = requireNotNull(findPreference("ios_status_bar_layout_reset"))
 
         quickPulldown.setSummaryProvider { pref ->
             val value = (pref as ListPreference).value?.toIntOrNull() ?: 0
@@ -212,6 +253,189 @@ class IosStatusBarFragment : DashboardFragment() {
             )
             true
         }
+
+        coloredNotifs.setOnPreferenceChangeListener { _, newValue ->
+            Settings.Secure.putInt(
+                resolver,
+                IosStatusBarUtils.KEY_COLORED_NOTIF,
+                if (newValue as Boolean) 1 else 0,
+            )
+            true
+        }
+
+        dualBar.setOnPreferenceChangeListener { _, newValue ->
+            val enabled = newValue as Boolean
+            Settings.Secure.putInt(
+                resolver,
+                IosStatusBarUtils.KEY_DUAL_BAR,
+                if (enabled) 1 else 0,
+            )
+            dualBarEnabledState = enabled
+            true
+        }
+
+        layoutReset.setOnPreferenceClickListener {
+            Settings.Secure.putInt(
+                resolver,
+                IosStatusBarUtils.KEY_DUAL_ROW2_HEIGHT_DP,
+                IosStatusBarUtils.DEFAULT_ROW2_HEIGHT_DP,
+            )
+            Settings.Secure.putInt(resolver, IosStatusBarUtils.KEY_HEIGHT_OFFSET_DP, 0)
+            Settings.Secure.putInt(
+                resolver,
+                IosStatusBarUtils.KEY_SIDE_PADDING_DP,
+                IosStatusBarUtils.USE_STYLE_SIDE_PADDING,
+            )
+            Settings.Secure.putInt(resolver, IosStatusBarUtils.KEY_TOP_OFFSET_DP, 0)
+            Settings.Secure.putInt(resolver, IosStatusBarUtils.KEY_SYSTEM_ICON_SPACING_DP, 0)
+            Settings.Secure.putInt(resolver, IosStatusBarUtils.KEY_NOTIF_ICON_SPACING_DP, 0)
+            loadLayoutTuningState(resolver)
+            true
+        }
+
+        layoutSliders.setContent {
+            val defaultSideDp =
+                if (currentStyleState == IosStatusBarUtils.STYLE_IOS) 6 else 4
+            val sideDisplay =
+                if (sidePaddingDpState == IosStatusBarUtils.USE_STYLE_SIDE_PADDING) {
+                    stringResource(R.string.ios_status_bar_value_default)
+                } else {
+                    stringResource(R.string.ios_status_bar_value_dp, sidePaddingDpState)
+                }
+            val sideSliderValue =
+                if (sidePaddingDpState == IosStatusBarUtils.USE_STYLE_SIDE_PADDING) {
+                    defaultSideDp.toFloat()
+                } else {
+                    sidePaddingDpState.toFloat()
+                }
+            Column(modifier = Modifier.fillMaxWidth()) {
+                if (dualBarEnabledState) {
+                    GlassSliderRow(
+                        title = stringResource(R.string.ios_status_bar_row2_height_title),
+                        value = stringResource(R.string.ios_status_bar_value_dp, row2HeightDpState),
+                        from = 16f,
+                        to = 30f,
+                        current = row2HeightDpState.toFloat(),
+                        steps = 13,
+                        onChange = { row2HeightDpState = it.roundToInt() },
+                        onChangeFinished = {
+                            Settings.Secure.putInt(
+                                resolver,
+                                IosStatusBarUtils.KEY_DUAL_ROW2_HEIGHT_DP,
+                                row2HeightDpState,
+                            )
+                        },
+                    )
+                }
+                GlassSliderRow(
+                    title = stringResource(R.string.ios_status_bar_height_offset_title),
+                    value = formatSignedDp(heightOffsetDpState),
+                    from = -8f,
+                    to = 16f,
+                    current = heightOffsetDpState.toFloat(),
+                    steps = 23,
+                    onChange = { heightOffsetDpState = it.roundToInt() },
+                    onChangeFinished = {
+                        Settings.Secure.putInt(
+                            resolver,
+                            IosStatusBarUtils.KEY_HEIGHT_OFFSET_DP,
+                            heightOffsetDpState,
+                        )
+                    },
+                )
+                GlassSliderRow(
+                    title = stringResource(R.string.ios_status_bar_side_padding_title),
+                    value = sideDisplay,
+                    from = 0f,
+                    to = 20f,
+                    current = sideSliderValue,
+                    steps = 19,
+                    onChange = {
+                        val next = it.roundToInt()
+                        sidePaddingDpState = next
+                        Settings.Secure.putInt(resolver, IosStatusBarUtils.KEY_SIDE_PADDING_DP, next)
+                    },
+                )
+                GlassSliderRow(
+                    title = stringResource(R.string.ios_status_bar_top_offset_title),
+                    value = formatSignedDp(topOffsetDpState),
+                    from = -4f,
+                    to = 8f,
+                    current = topOffsetDpState.toFloat(),
+                    steps = 11,
+                    onChange = {
+                        val next = it.roundToInt()
+                        topOffsetDpState = next
+                        Settings.Secure.putInt(resolver, IosStatusBarUtils.KEY_TOP_OFFSET_DP, next)
+                    },
+                )
+                GlassSliderRow(
+                    title = stringResource(R.string.ios_status_bar_system_spacing_title),
+                    value = formatSignedDp(systemSpacingDpState),
+                    from = -2f,
+                    to = 8f,
+                    current = systemSpacingDpState.toFloat(),
+                    steps = 9,
+                    onChange = {
+                        val next = it.roundToInt()
+                        systemSpacingDpState = next
+                        Settings.Secure.putInt(
+                            resolver,
+                            IosStatusBarUtils.KEY_SYSTEM_ICON_SPACING_DP,
+                            next,
+                        )
+                    },
+                )
+                GlassSliderRow(
+                    title = stringResource(R.string.ios_status_bar_notif_spacing_title),
+                    value = formatSignedDp(notifSpacingDpState),
+                    from = -2f,
+                    to = 8f,
+                    current = notifSpacingDpState.toFloat(),
+                    steps = 9,
+                    onChange = {
+                        val next = it.roundToInt()
+                        notifSpacingDpState = next
+                        Settings.Secure.putInt(
+                            resolver,
+                            IosStatusBarUtils.KEY_NOTIF_ICON_SPACING_DP,
+                            next,
+                        )
+                    },
+                )
+            }
+        }
+    }
+
+    @Composable
+    private fun formatSignedDp(value: Int): String =
+        if (value > 0) stringResource(R.string.ios_status_bar_value_dp_plus, value)
+        else stringResource(R.string.ios_status_bar_value_dp, value)
+
+    private fun loadLayoutTuningState(resolver: ContentResolver) {
+        dualBarEnabledState =
+            Settings.Secure.getInt(resolver, IosStatusBarUtils.KEY_DUAL_BAR, 0) != 0
+        row2HeightDpState =
+            Settings.Secure.getInt(
+                resolver,
+                IosStatusBarUtils.KEY_DUAL_ROW2_HEIGHT_DP,
+                IosStatusBarUtils.DEFAULT_ROW2_HEIGHT_DP,
+            )
+        heightOffsetDpState =
+            Settings.Secure.getInt(resolver, IosStatusBarUtils.KEY_HEIGHT_OFFSET_DP, 0)
+        sidePaddingDpState =
+            Settings.Secure.getInt(
+                resolver,
+                IosStatusBarUtils.KEY_SIDE_PADDING_DP,
+                IosStatusBarUtils.USE_STYLE_SIDE_PADDING,
+            )
+        topOffsetDpState =
+            Settings.Secure.getInt(resolver, IosStatusBarUtils.KEY_TOP_OFFSET_DP, 0)
+        systemSpacingDpState =
+            Settings.Secure.getInt(resolver, IosStatusBarUtils.KEY_SYSTEM_ICON_SPACING_DP, 0)
+        notifSpacingDpState =
+            Settings.Secure.getInt(resolver, IosStatusBarUtils.KEY_NOTIF_ICON_SPACING_DP, 0)
+        dualBar.isChecked = dualBarEnabledState
     }
 
     override fun onStart() {
@@ -355,6 +579,10 @@ class IosStatusBarFragment : DashboardFragment() {
                 1,
             ) != 0
         updateBrightnessDependents(sliderMode)
+        currentStyleState = statusStyle
+        coloredNotifs.isChecked =
+            Settings.Secure.getInt(resolver, IosStatusBarUtils.KEY_COLORED_NOTIF, 0) != 0
+        loadLayoutTuningState(resolver)
     }
 
     private fun updateClockNote(statusStyle: Int, clockPos: Int) {
