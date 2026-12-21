@@ -47,6 +47,7 @@ private object IosStatusBarUtils {
 
     const val KEY_COLORED_NOTIF = "henshin_sb_colored_notifs"
     const val KEY_DUAL_BAR = "henshin_sb_dual_bar"
+    const val KEY_UNIFIED_CLUSTER = "henshin_sb_unified_cluster"
     const val KEY_DUAL_ROW2_HEIGHT_DP = "henshin_sb_row2_height_dp"
     const val KEY_HEIGHT_OFFSET_DP = "henshin_sb_height_offset_dp"
     const val KEY_SIDE_PADDING_DP = "henshin_sb_padding_side_dp"
@@ -108,6 +109,7 @@ class IosStatusBarFragment : DashboardFragment() {
     private lateinit var autoBrightness: SwitchPreferenceCompat
     private lateinit var coloredNotifs: SwitchPreferenceCompat
     private lateinit var dualBar: SwitchPreferenceCompat
+    private lateinit var unifiedCluster: ListPreference
     private lateinit var layoutSliders: ComposePreference
     private lateinit var layoutReset: Preference
 
@@ -146,6 +148,7 @@ class IosStatusBarFragment : DashboardFragment() {
         autoBrightness = requireNotNull(findPreference("qs_show_auto_brightness"))
         coloredNotifs = requireNotNull(findPreference(IosStatusBarUtils.KEY_COLORED_NOTIF))
         dualBar = requireNotNull(findPreference(IosStatusBarUtils.KEY_DUAL_BAR))
+        unifiedCluster = requireNotNull(findPreference(IosStatusBarUtils.KEY_UNIFIED_CLUSTER))
         layoutSliders = requireNotNull(findPreference("ios_status_bar_layout_sliders"))
         layoutReset = requireNotNull(findPreference("ios_status_bar_layout_reset"))
 
@@ -271,6 +274,15 @@ class IosStatusBarFragment : DashboardFragment() {
                 if (enabled) 1 else 0,
             )
             dualBarEnabledState = enabled
+            true
+        }
+
+        unifiedCluster.setOnPreferenceChangeListener { _, newValue ->
+            Settings.Secure.putInt(
+                resolver,
+                IosStatusBarUtils.KEY_UNIFIED_CLUSTER,
+                (newValue as String).toInt(),
+            )
             true
         }
 
@@ -582,6 +594,11 @@ class IosStatusBarFragment : DashboardFragment() {
         currentStyleState = statusStyle
         coloredNotifs.isChecked =
             Settings.Secure.getInt(resolver, IosStatusBarUtils.KEY_COLORED_NOTIF, 0) != 0
+        unifiedCluster.value =
+            Settings.Secure.getInt(resolver, IosStatusBarUtils.KEY_UNIFIED_CLUSTER, 0).toString()
+        unifiedCluster.isEnabled =
+            statusStyle == IosStatusBarUtils.STYLE_HENSHIN ||
+                statusStyle == IosStatusBarUtils.STYLE_IOS
         loadLayoutTuningState(resolver)
     }
 

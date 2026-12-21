@@ -351,4 +351,9 @@
     <string name="ios_status_bar_value_default">Bawaan</string>
     <string name="ios_status_bar_value_dp">%1$d dp</string>
     <string name="ios_status_bar_value_dp_plus">+%1$d dp</string>
+    <string name="ios_status_bar_unified_title">Kluster status terpadu</string>
+    <string name="ios_status_bar_unified_off">Mati</string>
+    <string name="ios_status_bar_unified_ring">iOS Unified Ring</string>
+    <string name="ios_status_bar_unified_halo">HenshinOS Fluid Halo</string>
+    <string name="ios_status_bar_unified_pill">Unified Duo Pill</string>
 </resources>

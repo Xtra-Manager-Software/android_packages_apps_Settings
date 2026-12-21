@@ -145,6 +145,15 @@
             android:title="@string/ios_status_bar_dual_bar_title"
             android:summary="@string/ios_status_bar_dual_bar_summary" />
 
+        <ListPreference
+            android:key="henshin_sb_unified_cluster"
+            android:persistent="false"
+            android:title="@string/ios_status_bar_unified_title"
+            android:dialogTitle="@string/ios_status_bar_unified_title"
+            android:entries="@array/ios_status_bar_unified_cluster_entries"
+            android:entryValues="@array/ios_status_bar_unified_cluster_values"
+            settings:useSimpleSummaryProvider="true" />
+
         <com.android.settings.spa.preference.ComposePreference
             android:key="ios_status_bar_layout_sliders"
             settings:searchable="false" />

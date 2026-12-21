@@ -93,6 +93,20 @@
         <item>2</item>
     </string-array>
 
+    <string-array name="ios_status_bar_unified_cluster_entries" translatable="false">
+        <item>@string/ios_status_bar_unified_off</item>
+        <item>@string/ios_status_bar_unified_ring</item>
+        <item>@string/ios_status_bar_unified_halo</item>
+        <item>@string/ios_status_bar_unified_pill</item>
+    </string-array>
+
+    <string-array name="ios_status_bar_unified_cluster_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+
     <string-array name="ios_status_bar_brightness_slider_entries" translatable="false">
         <item>@string/ios_status_bar_brightness_never</item>
         <item>@string/ios_status_bar_brightness_expanded</item>
