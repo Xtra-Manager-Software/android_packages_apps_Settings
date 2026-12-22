@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="ios_magic_bar_screen"
+    android:title="@string/ios_magic_bar_title">
+
+    <PreferenceCategory
+        android:key="ios_magic_bar_style_category"
+        android:title="@string/ios_magic_bar_style_category">
+        <ListPreference
+            android:key="henshin_magic_bar_mode"
+            android:title="@string/ios_magic_bar_mode_title"
+            android:dialogTitle="@string/ios_magic_bar_mode_title"
+            android:entries="@array/ios_magic_bar_mode_entries"
+            android:entryValues="@array/ios_magic_bar_mode_values"
+            android:persistent="false" />
+        <SwitchPreferenceCompat
+            android:key="henshin_magic_bar_hide_landscape"
+            android:title="@string/ios_magic_bar_hide_landscape_title"
+            android:summary="@string/ios_magic_bar_hide_landscape_summary"
+            android:persistent="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="ios_magic_bar_island_category"
+        android:title="@string/ios_magic_bar_island_category">
+        <SwitchPreferenceCompat
+            android:key="henshin_magic_bar_island_always_on"
+            android:title="@string/ios_magic_bar_island_always_on_title"
+            android:summary="@string/ios_magic_bar_island_always_on_summary"
+            android:persistent="false" />
+        <com.android.settings.spa.preference.ComposePreference
+            android:key="ios_magic_bar_island_length_slider"
+            settings:searchable="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="ios_magic_bar_nowbar_category"
+        android:title="@string/ios_magic_bar_nowbar_category">
+        <SwitchPreferenceCompat
+            android:key="henshin_magic_bar_nb_statusbar"
+            android:title="@string/ios_magic_bar_nb_statusbar_title"
+            android:summary="@string/ios_magic_bar_nb_statusbar_summary"
+            android:persistent="false" />
+        <SwitchPreferenceCompat
+            android:key="henshin_magic_bar_nb_shade"
+            android:title="@string/ios_magic_bar_nb_shade_title"
+            android:summary="@string/ios_magic_bar_nb_shade_summary"
+            android:persistent="false" />
+        <SwitchPreferenceCompat
+            android:key="henshin_magic_bar_nb_lockscreen"
+            android:title="@string/ios_magic_bar_nb_lockscreen_title"
+            android:summary="@string/ios_magic_bar_nb_lockscreen_summary"
+            android:persistent="false" />
+        <SwitchPreferenceCompat
+            android:key="henshin_magic_bar_nb_temp_always_on"
+            android:title="@string/ios_magic_bar_nb_temp_always_on_title"
+            android:summary="@string/ios_magic_bar_nb_temp_always_on_summary"
+            android:persistent="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="ios_magic_bar_main_category"
+        android:title="@string/ios_magic_bar_main_category">
+        <SwitchPreferenceCompat android:key="henshin_mb_cat_call" android:title="@string/ios_magic_bar_cat_call" android:persistent="false" />
+        <SwitchPreferenceCompat android:key="henshin_mb_cat_screen_record" android:title="@string/ios_magic_bar_cat_screen_record" android:persistent="false" />
+        <SwitchPreferenceCompat android:key="henshin_mb_cat_cast" android:title="@string/ios_magic_bar_cat_cast" android:persistent="false" />
+        <SwitchPreferenceCompat android:key="henshin_mb_cat_live_update" android:title="@string/ios_magic_bar_cat_live_update" android:persistent="false" />
+        <SwitchPreferenceCompat android:key="henshin_mb_cat_timer" android:title="@string/ios_magic_bar_cat_timer" android:persistent="false" />
+        <SwitchPreferenceCompat android:key="henshin_mb_cat_media" android:title="@string/ios_magic_bar_cat_media" android:persistent="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="ios_magic_bar_system_category"
+        android:title="@string/ios_magic_bar_system_category">
+        <SwitchPreferenceCompat android:key="henshin_mb_cat_hotspot" android:title="@string/ios_magic_bar_cat_hotspot" android:persistent="false" />
+        <SwitchPreferenceCompat android:key="henshin_mb_cat_flashlight" android:title="@string/ios_magic_bar_cat_flashlight" android:persistent="false" />
+        <SwitchPreferenceCompat android:key="henshin_mb_cat_dnd" android:title="@string/ios_magic_bar_cat_dnd" android:persistent="false" />
+        <SwitchPreferenceCompat android:key="henshin_mb_cat_battery_saver" android:title="@string/ios_magic_bar_cat_battery_saver" android:persistent="false" />
+        <SwitchPreferenceCompat android:key="henshin_mb_cat_vpn" android:title="@string/ios_magic_bar_cat_vpn" android:persistent="false" />
+        <SwitchPreferenceCompat android:key="henshin_mb_cat_data_saver" android:title="@string/ios_magic_bar_cat_data_saver" android:persistent="false" />
+        <SwitchPreferenceCompat android:key="henshin_mb_cat_alarm" android:title="@string/ios_magic_bar_cat_alarm" android:persistent="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="ios_magic_bar_alerts_category"
+        android:title="@string/ios_magic_bar_alerts_category">
+        <SwitchPreferenceCompat
+            android:key="henshin_mb_cat_charging"
+            android:title="@string/ios_magic_bar_cat_charging"
+            android:summary="@string/ios_magic_bar_cat_charging_summary"
+            android:persistent="false" />
+        <SwitchPreferenceCompat
+            android:key="henshin_magic_bar_charging_persistent"
+            android:title="@string/ios_magic_bar_charging_persistent_title"
+            android:summary="@string/ios_magic_bar_charging_persistent_summary"
+            android:persistent="false" />
+        <SwitchPreferenceCompat android:key="henshin_mb_cat_bluetooth" android:title="@string/ios_magic_bar_cat_bluetooth" android:persistent="false" />
+        <SwitchPreferenceCompat android:key="henshin_mb_cat_ringer" android:title="@string/ios_magic_bar_cat_ringer" android:persistent="false" />
+        <SwitchPreferenceCompat android:key="henshin_mb_cat_privacy" android:title="@string/ios_magic_bar_cat_privacy" android:persistent="false" />
+        <SwitchPreferenceCompat android:key="henshin_mb_cat_rotation" android:title="@string/ios_magic_bar_cat_rotation" android:persistent="false" />
+    </PreferenceCategory>
+
+</PreferenceScreen>

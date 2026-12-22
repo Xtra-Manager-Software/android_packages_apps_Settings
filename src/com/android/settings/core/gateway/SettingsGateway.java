@@ -259,6 +259,7 @@ public class SettingsGateway {
             DisplaySettings.class.getName(),
             com.android.settings.ios.IosAppearanceFragment.class.getName(),
             com.android.settings.ios.IosStatusBarFragment.class.getName(),
+            com.android.settings.ios.IosMagicBarFragment.class.getName(),
             com.android.settings.ios.IosNetworkTrafficFragment.class.getName(),
             com.android.settings.ios.IosUpdateFragment.class.getName(),
             MyDeviceInfoFragment.class.getName(),
